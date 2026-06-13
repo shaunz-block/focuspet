@@ -22,16 +22,6 @@ def _action(label: str, param: str) -> str:
     return "%s | shell=%s param1=%s terminal=false refresh=true" % (label, _self_path(), param)
 
 
-def _mood_emoji(hunger: float, mood: float) -> str:
-    if mood < 30:
-        return "🙀"
-    if hunger < 30:
-        return "🍽️"
-    if mood >= 70:
-        return "😺"
-    return "🐱"
-
-
 def _self_heal(data) -> None:
     """If a session is marked active but its loop process is gone, clean it up
     as an abandonment so the menu doesn't get stuck."""
@@ -52,12 +42,11 @@ def render_menu() -> None:
     if session.is_active(data):
         remaining = session.remaining_seconds(data) or 0
         if remaining > 0:
-            print("🐾 %s" % render.mmss(remaining))
+            print("%s %s" % (species_icon, render.mmss(remaining)))
         else:
-            print("🐾 结算中…")
+            print("%s 结算中…" % species_icon)
     else:
-        hunger, mood = state.effective_stats(data)
-        print("%s %s" % (species_icon, _mood_emoji(hunger, mood)))
+        print(species_icon)
 
     print("---")
     print(render.header(data) + " | size=13")

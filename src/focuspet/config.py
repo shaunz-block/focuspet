@@ -23,8 +23,8 @@ DEFAULTS: Dict[str, Any] = {
     "feed_mood": 30.0,
     # Penalty for giving up a session midway
     "abandon_mood_penalty": 10.0,
-    # Pet identity (species: "cat" or "dog"; name auto-seeded if empty)
-    "species": "cat",
+    # Pet identity (species: "dog" or "cat"; name auto-seeded if empty)
+    "species": "dog",
     "pet_name": "",
     # Absolute path to the uv binary, filled in by `focuspet-init`
     "uv_path": "uv",

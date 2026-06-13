@@ -1,4 +1,4 @@
-# 🐱 FocusPet
+# 🐶 FocusPet
 
 A terminal ASCII pet that keeps you company during Pomodoro focus sessions,
 controlled from the macOS menu bar via **SwiftBar**.
@@ -20,8 +20,9 @@ SwiftBar plugin  ⇄  ~/.config/swiftbar/focuspet/state.json  ⇄  iTerm pet loo
 ```
 
 - **SwiftBar plugin** (`swiftbar/focuspet.10s.py`) — runs under the system
-  Python 3.9, standard library only. Renders the menu-bar item and dispatches
-  the start / 放弃 / 查看小窝 actions. Launches the pet window via AppleScript.
+  Python 3.9, standard library only. Menu-bar item shows a single 🐶 (or 🐱)
+  when idle and `🐶 18:42` while focusing. Dispatches the start / 放弃 / 查看小窝
+  actions and launches the pet window via AppleScript.
 - **state.json** — the single source of truth. Stat decay is computed live for
   display and only persisted on real mutations, so the file isn't hammered.
 - **pet loop** (`focuspet-loop`) — the animation, run through `uv` so it uses
@@ -49,7 +50,7 @@ uv run focuspet-init
 5. Symlink `swiftbar/focuspet.10s.py` into your SwiftBar plugin directory and
    ask SwiftBar to refresh.
 
-Then click the 🐱 in the menu bar → **开始专注**.
+Then click the 🐶 in the menu bar → **开始专注**.
 
 To remove the menu-bar link (runtime data is kept):
 
@@ -68,8 +69,14 @@ Edit `~/.config/swiftbar/focuspet/config.json`:
 | `decay_mood_per_hour` | 1.5 | mood lost per real hour |
 | `feed_hunger` / `feed_mood` | 40 / 30 | restored on a completed session |
 | `abandon_mood_penalty` | 10 | mood lost when giving up |
-| `species` | `cat` | `cat` or `dog` |
+| `species` | `dog` | `dog` or `cat` |
 | `pet_name` | (auto) | your pet's name |
+
+## Growth
+
+Lifetime focused minutes unlock stages: 幼崽 → 少年 (75 min) → 成年 (200 min)
+→ 元老 (450 min). Each completed Pomodoro adds one decoration to the home, with
+a rare piece every 4th completion.
 
 ## Dev / try it without the menu bar
 
@@ -77,3 +84,6 @@ Edit `~/.config/swiftbar/focuspet/config.json`:
 uv run focuspet-loop   # run a session in the current terminal
 uv run focuspet-home   # print a snapshot of the pet's home
 ```
+
+See [AGENTS.md](AGENTS.md) for the architecture and the constraints to respect
+when changing the code.
